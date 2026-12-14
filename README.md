@@ -1,59 +1,53 @@
 # Lab: Password Input
 
 ## Overview
-Now that you've learned how to work with events in React, it's time to build something and put those skills to use! Your goal for this lab is to add events in React to practice building event handling.
+This React application implements a password input and a submit button with event handlers that track typing changes and mouse hover movements. These event hooks give the security team a clean starting point to add anti-bot detection based on typing cadence and mouse movement.
 
-You are working with a client to create a new password input within their website. They would like to keep track of when the user is typing as well as when the user hovers over and away from the submit button. This is to help with checking the cadence of their typing and the movement of their mouse for the purpose of adding anti-botting security for their user. Your task is to add these three events and functions related to the events so that the security engineer can easily come in and apply their anti-bot measures easily.
+## Component Tree & Descriptions
 
-## Task 1: Define the Problem
-- Create a password input that will track the changing of text and the mouse movements.
-
-## Task 2: Determine the Design
-### Determine Component Tree
-```
+```text
 └── App
     ├── PasswordInput
     └── SubmitButton
 ```
-### Isolate/Develop Design per Component
 
-## Task 3: Develop the Code
-### Create Components
-#### PasswordInput:
-- Create `PasswordInput` React component
-- Render an `<input>` with a password type
+- **`App` (`src/components/App.jsx`)**: The root component that renders the page heading, description, and layout container. It connects directly to `PasswordInput` and `SubmitButton` as their parent component.
+- **`PasswordInput` (`src/components/PasswordInput.jsx`)**: Renders a controlled `<input type="password">` element. It uses a `handleChange` event handler attached to `onChange` to update its local `password` state and log `"Entering password..."` to the console whenever the user types. Connected to `App` as a child component (sibling of `SubmitButton`).
+- **`SubmitButton` (`src/components/SubmitButton.jsx`)**: Renders a `<button>` with the text `"Submit Password"`. It uses `handleEnter` (`onMouseEnter`) to log `"Mouse Entering"` and update its hover state, and `handleLeave` (`onMouseLeave`) to log `"Mouse Exiting"` and reset its hover state. Connected to `App` as a child component (sibling of `PasswordInput`).
 
-#### SubmitButton:
-- Create a `SubmitButton` React component
-- Render a `<button>` with the text “Submit Password”
+## How to Run the Project
 
-### Add Events to Elements
-#### PasswordInput:
-- Add a change event to the `<input>`
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-#### SubmitButton:
-- Add a mouse enter event to the `<button>`
-- Add a mouse leave event to the `<button>`
+2. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+   Open the local URL shown in your terminal (usually `http://localhost:5173`) and open the browser Developer Tools Console to see the event logs when typing in the password field or hovering over the button.
 
-### Create Event Handler Functions
-#### PasswordInput:
-- Create a `handleChange` function
-- Add a `console.log` to print out “Entering password…”
+3. **Run the test suite**
+   ```bash
+   npm test
+   ```
+   To run the tests once without watch mode:
+   ```bash
+   npx vitest run
+   ```
 
-#### SubmitButton:
-- Create a `handleEnter` function
-- Add a `console.log` to print out “Mouse Entering”
-- Create a `handleLeave` function
-- Add a `console.log` to print out “Mouse Exiting”
+## Screenshot
 
-### Call Function in Respective Event
+![Password Security Check App](./screenshots/app-preview.png)
 
-## Task 4: Test and Refine
-- Debugging and testing during coding
-
-## Task 5: Document and Maintain
+## Testing Coverage
+Tests are written with Vitest and React Testing Library (`src/__tests__/`) and cover:
+- Rendering the password input (`type="password"`) and `"Submit Password"` button
+- Mocking `console.log` event handler outputs (`"Entering password..."`, `"Mouse Entering"`, `"Mouse Exiting"`)
+- State changes reflected in the DOM (input value updates and `data-hovered` attribute updates)
+- Edge cases such as multiple rapid input changes, special characters, clearing input, rapid mouse enter/leave events, and multiple rapid clicks
 
 ## Tools and Resources
 - **GitHub Repository:** [React Event Handling Vite Lab](https://github.com/learn-co-curriculum/react-event-handling-vite-lab)
 - **Event Handling in React:** [React Documentation](https://react.dev/learn/responding-to-events#adding-event-handlers)
-
